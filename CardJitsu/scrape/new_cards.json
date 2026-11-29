@@ -4890,7 +4890,8 @@
         },
         "28": {
             "penguin_color": "black",
-            "png_override": "",
+            "png_override": "28",
+            "do_offset": false,
             "card_id": "28",
             "set_id": "5",
             "power_id": "4",

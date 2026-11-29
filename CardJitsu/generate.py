@@ -164,6 +164,7 @@ class CardCreator():
             '4': LOW_DOWN,
             '7': LOW_DOWN,
             '13': LOW_DOWN,
+            '40': LOW_DOWN,
             '62': LOW_DOWN,
             '64': LOW_DOWN,
             '71': MED_UP,
@@ -175,7 +176,7 @@ class CardCreator():
         },
         '2': {
             '4': MED_DOWN,
-            '21': LOW_DOWN,
+            # '21': LOW_DOWN,
             '23': LOW_DOWN,
             '30': LOW_UP
         },
@@ -362,16 +363,6 @@ class CardCreator():
         return '\n'.join(final_text)
 
     @staticmethod
-    def maxAlpha(image: Image):
-        image_data = image.load()
-        for x in range(image.width):
-            for y in range(image.height):
-                # We found pixel data, nuke it from the original
-                pixel = image_data[x, y]
-                if pixel[3] > 0:
-                    image.putpixel((x, y), (pixel[0], pixel[1], pixel[2], 255))
-
-    @staticmethod
     def saveImage(image: Image, set_num: int, card_num: int):
         # Saving the image to our generated cards
         if not os.path.exists('./generated_cards'):
@@ -413,8 +404,7 @@ class CardCreator():
         if os.path.exists(card_fix_path):
             card_fix = Image.open(card_fix_path)
             # Setting the transparency of each used pixel to 255
-            CardCreator.maxAlpha(card_fix)
-            image.paste(card_fix, mask=card_fix)
+            image.alpha_composite(card_fix)
 
         # Drawing the bottom 3 colors based on the element
         color_background = image_key['tri_color']['regular'][data['element']].copy()
@@ -513,8 +503,16 @@ class CardCreator():
             return
 
         card_image = Image.open(f'./downloaded_cards/{data['png_override']}.png')
-        card_image = card_image.resize((900, 900))
-        image.paste(card_image, (-20, 40))
+        if data.get('do_offset', True):
+            card_image = card_image.resize((900, 900))
+            image.paste(card_image, (-20, 40))
+
+        # If the card has a fix to it, paste it on
+        card_fix_path = f'./fixed_cards/set{set_num}/{card_num}.png'
+        if os.path.exists(card_fix_path):
+            card_fix = Image.open(card_fix_path)
+            # Setting the transparency of each used pixel to 255
+            image.alpha_composite(card_fix)
 
         # TODO Pasting the penguin based on penguin color
         penguin_color = Image.open('./files/Basic/penguin_color_mask.png')
@@ -626,7 +624,7 @@ for set_num, card_list in cards_json.items():
         # NOTE This is purely here to filter out any
         # unwanted cards for the sake of quick generation
         # Adjust this however you would like for testing generation
-        continue
+        if set_num != '5': continue
 
         # Custom penguin card
         if data['label'].lower() == 'customize your penguin':
@@ -637,4 +635,4 @@ for set_num, card_list in cards_json.items():
         CardCreator.regularCardBuild(data, set_num, card_num)
 
 # TODO speed up, slow poke
-SheetGenerator.mapCardsOnPaper()
+# SheetGenerator.mapCardsOnPaper()

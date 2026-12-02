@@ -349,7 +349,7 @@ class CardCreator():
 
         # Adding ability image in top right
         ability_image = CardCreator.getAbilityImage(data['description'])
-        image.paste(ability_image, mask=ability_image)
+        if ability_image: image.paste(ability_image, mask=ability_image)
 
     @staticmethod
     def getFlavorText(data: dict):
@@ -624,7 +624,7 @@ for set_num, card_list in cards_json.items():
         # NOTE This is purely here to filter out any
         # unwanted cards for the sake of quick generation
         # Adjust this however you would like for testing generation
-        if set_num != '5': continue
+        if set_num != '6' or not data.get('description'): continue
 
         # Custom penguin card
         if data['label'].lower() == 'customize your penguin':

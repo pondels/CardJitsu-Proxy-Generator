@@ -7,12 +7,6 @@ https://clubpenguin.fandom.com/wiki/List_of_Card-Jitsu_sets
 
 NOTE Stickers for customize your penguin cards need to be migrated over
 
-Set 5:
-    Fire Ninja (27) has a red infill opposed to a holographic infill
-
 Cards needing fixing still
-Set 1:
-    72, 83, 89
 Set 6:
-    40, 43, 46, 48, 54, 60, 66, 68, 111, 112, 113
-    74, 79, 84, 86, 88, 89, 91
+    112, 113, 74, 84, 86, 91

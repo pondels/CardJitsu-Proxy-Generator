@@ -624,7 +624,7 @@ for set_num, card_list in cards_json.items():
         # NOTE This is purely here to filter out any
         # unwanted cards for the sake of quick generation
         # Adjust this however you would like for testing generation
-        if set_num != '6' or not data.get('description'): continue
+        # if ...: continue
 
         # Custom penguin card
         if data['label'].lower() == 'customize your penguin':
@@ -634,5 +634,7 @@ for set_num, card_list in cards_json.items():
         # Creating normal card
         CardCreator.regularCardBuild(data, set_num, card_num)
 
-# TODO speed up, slow poke
+# NOTE This doesn't map out in a very nice way, so it's
+# commented out. I would recommend not using it unless
+# you have no other option for mapping out your cards
 # SheetGenerator.mapCardsOnPaper()

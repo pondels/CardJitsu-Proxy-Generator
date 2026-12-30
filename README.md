@@ -9,6 +9,11 @@ In the generate script, there is a way to generate your own sheets of paper, tho
 
 This package was also made for running on linux, so I am unsure if this will work at all on a windows/mac computer.
 
+```diff
+- NOTE: BECAUSE THIS USES THE SWF FILES RELEASED IN THE ORIGINAL CLUB PENGUIN GAME, THE ART IS VASTLY DIFFERENT THAN THEIR PHYSICAL COUNTERPARTS!
+- IF YOU ARE WANTING THE ORIGINAL ART RELEASED FOR THE PHYSICAL CARDS, THIS IS NOT GOING TO GIVE YOU THOSE RESULTS!
+```
+
 ```python
 # TO GET STARTED YOU WILL NEED CARGO (used for building rust packages)
 #   THIS IS REQUIRED, AS WE UTILIZE A PACKAGE CALLED RUFFLE WHICH EXTRACTS THE ART

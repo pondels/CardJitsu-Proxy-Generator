@@ -9,9 +9,9 @@ In the generate script, there is a way to generate your own sheets of paper, tho
 
 This package was also made for running on linux, so I am unsure if this will work at all on a windows/mac computer.
 
-### <span style="color:red"><i>NOTE: BECAUSE THIS USES THE SWF FILES RELEASED IN THE ORIGINAL CLUB PENGUIN GAME, THE ART IS VASTLY DIFFERENT THAN THEIR PHYSICAL COUNTERPARTS!</i></span>.
+### <i>NOTE: BECAUSE THIS USES THE SWF FILES RELEASED IN THE ORIGINAL CLUB PENGUIN GAME, THE ART IS VASTLY DIFFERENT THAN THEIR PHYSICAL COUNTERPARTS!</i>
 
-### <span style="color:red"><i>IF YOU ARE WANTING THE ORIGINAL ART RELEASED FOR THE PHYSICAL CARDS, THIS IS NOT GOING TO GIVE YOU THOSE RESULTS!</i></span>
+### <i>IF YOU ARE WANTING THE ORIGINAL ART RELEASED FOR THE PHYSICAL CARDS, THIS IS NOT GOING TO GIVE YOU THOSE RESULTS!</i>
 
 ```python
 # TO GET STARTED YOU WILL NEED CARGO (used for building rust packages)
@@ -32,6 +32,6 @@ This package was also made for running on linux, so I am unsure if this will wor
 - [CardJitsu.co](https://cardjitsu.co/) documented all of the physical cards, which made my life so much easier for fixing the art on cards missing art.
 - [The Club Penguin Fandom](https://clubpenguin.fandom.com/wiki/List_of_Card-Jitsu_sets) has almost all the assets stored on their website as an archive, which is what made this project possible.
 
-#### <span style="color:red"><i>NOTE Stickers for customize your penguin have NOT been made, and will need to be redrawn completely.</i></span>
+#### <i>NOTE Stickers for customize your penguin have NOT been made, and will need to be redrawn completely.</i>
 
-#### <span style="color:red"><i>I current have no plans to make those at this time.</i></span>
+#### <i>I currently have no plans to make those at this time.</i>
